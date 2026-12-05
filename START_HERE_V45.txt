@@ -1,0 +1,37 @@
+TA-STORE-VN V45.3 — DEPLOY TỪ GITHUB MAIN LÊN RAILWAY
+
+QUAN TRỌNG: Link dạng https://TEN-USER.github.io/TEN-REPO KHÔNG THỂ ĐĂNG NHẬP ADMIN.
+GitHub Pages chỉ host HTML/CSS/JS tĩnh; nó KHÔNG chạy server.js, API login, database key hoặc session.
+Không có chỉnh sửa HTML nào biến GitHub Pages thành Node.js hosting.
+
+CÁCH ĐÚNG ĐỂ CÓ LINK ĐĂNG NHẬP ADMIN:
+1. Giải nén ZIP này. Các file Dockerfile, railway.json, server.js, app.js và index.html đã nằm ngay trong thư mục gốc.
+2. Đưa TOÀN BỘ file/thư mục ở đây lên root repository GitHub, branch main. Không chỉ upload index.html.
+3. Railway → New Project → Deploy from GitHub Repo → chọn repository và branch main.
+4. Trong Railway Service, tạo Volume Mount Path: /persist.
+5. Railway → Variables, đặt:
+   NODE_ENV=production
+   TA_STORE_HOST=0.0.0.0
+   TA_STORE_DATA_DIR=/persist/data
+   TA_STORE_CONFIG_FILE=/persist/config.json
+   TA_STORE_ADMIN_USERNAME=ADMIN
+   TA_STORE_ADMIN_PASSWORD=<mật khẩu riêng, tối thiểu 10 ký tự; khuyến nghị 16+>
+6. Deploy và chờ service Healthy/Success.
+7. Railway → Settings → Networking → Generate Domain.
+8. Mở https://TEN-APP.up.railway.app (KHÔNG mở link github.io) và đăng nhập Admin.
+
+KIỂM TRA:
+https://TEN-APP.up.railway.app/api/health
+Phải trả HTTP 200 và JSON có "ok": true.
+
+SAU NÀY:
+Mỗi lần push code lên branch main, Railway sẽ tự deploy nếu đã bật Automatic Deployments.
+GitHub lưu source. Railway chạy website + backend. Domain Railway mới là link đăng nhập.
+
+BẢO MẬT:
+- Không commit .env, config.json, data/store.json, API token hoặc mật khẩu thật.
+- Không dùng mật khẩu local mặc định trên hosting public.
+- Chỉ chạy một replica cho service hiện tại và giữ Volume /persist.
+- Không gửi mật khẩu Admin cho người khác hoặc đưa vào client/game.
+
+Hướng dẫn chi tiết: DEPLOY_RAILWAY_V45_VI.md

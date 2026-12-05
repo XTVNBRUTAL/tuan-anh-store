@@ -1,0 +1,11 @@
+V45.3 NOTES
+- Node.js check occurs before creating the .runtime directory.
+- When Node.js is absent, launcher opens the official Node.js download page and exits; it never downloads/runs a Node executable itself.
+- Cloudflare tunnel is skipped when cloudflared.exe is not installed; local website remains available.
+- CLEAN_RUNTIME.bat removes only project .runtime and PUBLIC_URL.txt; key database/configuration are preserved.
+- No .exe/.dll/.msi binary is bundled in this ZIP.
+- This package has not been scanned by Microsoft Defender on the user's PC. Do not treat static checks as an antivirus certification.
+
+- Railway: khi TA_STORE_ADMIN_USERNAME/TA_STORE_ADMIN_PASSWORD duoc dat trong Variables, server dong bo username va scrypt hash tu bien moi truong vao config persistent moi lan khoi dong neu gia tri thay doi. Co the xoay mat khau ma khong can xoa Volume.
+- Khong dung mat khau local mac dinh tanhsito67 cho hosting cong khai; dat mat khau rieng trong Railway Variables.
+- Railway can Volume mount /persist va chi nen chay mot replica vi database file/session dang nam trong mot tien trinh Node.
